@@ -11,6 +11,7 @@
 ### リンク
 
 - [GitHub リポジトリ](https://github.com/yoya/IO_WAV)
+- [Packagist (yoya/io_wav)](https://packagist.org/packages/yoya/io_wav)
 
 ---
 

@@ -12,10 +12,7 @@ IO_WAV は、RIFF/WAVE (.wav) のチャンク構造を読んでダンプする P
 
 PHP 5.6 以降と IO_Bit (`^4.0`) が必要です。
 
-yoya/io_wav は Packagist に登録されていないので、Composer ではリポジトリを指定してから入れます。
-
 ```
-% composer config repositories.io_wav vcs https://github.com/yoya/IO_WAV
 % composer require yoya/io_wav
 ```
 
