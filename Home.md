@@ -52,6 +52,16 @@ include_path に置く場合は、IO_Bit と一緒に `IO/` を置きます。
 | [機能](https://github.com/yoya/IO_WAV/wiki/API) | 公開メソッド・定数・プロパティの一覧 |
 | [WAV 形式](https://github.com/yoya/IO_WAV/wiki/Format) | WAV の構造の解説 (入門から実務まで、図付き) |
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+| [IO_SoundFont](https://github.com/yoya/IO_SoundFont/wiki) | 同じ RIFF の形式 |
+| [IO_WebP](https://github.com/yoya/IO_WebP/wiki) | 同じ RIFF の形式 |
+
+ほかの音声の形式: [IO_MIDI](https://github.com/yoya/IO_MIDI/wiki), [IO_MFi](https://github.com/yoya/IO_MFi/wiki), [IO_SMAF](https://github.com/yoya/IO_SMAF/wiki)。IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # テスト
 
 ```
