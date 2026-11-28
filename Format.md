@@ -87,7 +87,7 @@ WAV ファイル全体が 1 つの RIFF チャンクで、その中に fmt チ�
 
 ```
 % php sample/wavdump.php -f test.wav
-RIFF conainter Length:164
+RIFF container Length:164
 WAVE Chunks(count:3)
 Chunk[0] ID:fmt  Size:16
     FormatTag:1(PCM) Channels:1 SamplesPerSec:8000
@@ -137,7 +137,7 @@ WAVEFORMATEXTENSIBLE は、3 チャンネル以上や 16 ビットを超える�
 
 ```
 % php sample/wavdump.php -f ext.wav
-RIFF conainter Length:924
+RIFF container Length:924
 WAVE Chunks(count:2)
 Chunk[0] ID:fmt  Size:40
     FormatTag:65534(EXTENSIBLE) Channels:6 SamplesPerSec:48000
