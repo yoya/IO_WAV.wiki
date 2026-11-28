@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" font-family="sans-serif" font-size="12">
+  <rect width="780" height="250" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">fmt チャンク (PCM、チャンクヘッダ 8 バイト + 中身 16 バイト)</text>
+  <text x="20" y="48" fill="#666" font-size="11">数字はチャンクの先頭からのバイト位置。整数はすべてリトルエンディアン (下位バイトが先)</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="60" width="100" height="44" fill="#e8e8e8"/>
+    <rect x="120" y="60" width="100" height="44" fill="#e8e8e8"/>
+    <rect x="220" y="60" width="60" height="44" fill="#cfe3ff"/>
+    <rect x="280" y="60" width="60" height="44" fill="#cfe3ff"/>
+    <rect x="340" y="60" width="110" height="44" fill="#fff6cc"/>
+    <rect x="450" y="60" width="110" height="44" fill="#fff6cc"/>
+    <rect x="560" y="60" width="90" height="44" fill="#ffe2e2"/>
+    <rect x="650" y="60" width="90" height="44" fill="#ffe2e2"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="70" y="80">チャンク ID</text><text x="70" y="96" font-family="monospace">"fmt "</text>
+    <text x="170" y="80">チャンクの</text><text x="170" y="96">大きさ</text>
+    <text x="250" y="80">形式</text><text x="250" y="96">タグ</text>
+    <text x="310" y="80">チャン</text><text x="310" y="96">ネル数</text>
+    <text x="395" y="80">サンプリング</text><text x="395" y="96">周波数 (Hz)</text>
+    <text x="505" y="80">1 秒あたりの</text><text x="505" y="96">バイト数</text>
+    <text x="605" y="80">ブロック</text><text x="605" y="96">の大きさ</text>
+    <text x="695" y="80">サンプル</text><text x="695" y="96">のビット数</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="122">0</text><text x="120" y="122">4</text><text x="220" y="122">8</text><text x="280" y="122">10</text><text x="340" y="122">12</text><text x="450" y="122">16</text><text x="560" y="122">20</text><text x="650" y="122">22</text><text x="740" y="122">24</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="20" y="152">test.wav の 12 バイト目から:</text>
+    <text x="20" y="174" font-family="monospace">66 6d 74 20 | 10 00 00 00 | 01 00 | 01 00 | 40 1f 00 00 | 80 3e 00 00 | 02 00 | 10 00</text>
+    <text x="20" y="198">→ 大きさ 16、形式 1 (PCM)、1 チャンネル、0x1f40 = 8000 Hz、0x3e80 = 16000 バイト/秒、ブロック 2 バイト、16 ビット</text>
+    <text x="20" y="222">ブロックの大きさ = チャンネル数 × ビット数 ÷ 8、1 秒あたりのバイト数 = 周波数 × ブロックの大きさ</text>
+    <text x="20" y="240" fill="#666" font-size="11">チャンクの大きさ (16) は 8 バイトのチャンクヘッダを含まない</text>
+  </g>
+</svg>
