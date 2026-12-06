@@ -8,8 +8,8 @@
 
 | クラス | 役割 |
 |---|---|
-| `IO_WAV` (`IO/WAV.php`) | WAV ファイル全体。`parse()`, `dump()`, `getFormatName()` |
-| `IO_Bit` (別パッケージ) | バイト単位の読み込み (`getUI16LE()`, `getUI32LE()`, `getData()` など) |
+| `IO_WAV` (`IO/WAV.php`) | WAV ファイル全体。`parse()`, `dump()`, `build()`, `getFormatName()` |
+| `IO_Bit` (別パッケージ) | バイト単位の読み書き (`getUI32LE()`, `putUI32LE()`, `hexdump()` など) |
 
 `IO/WAV.php` は、カレントディレクトリに `vendor/autoload.php` があればそれを読み、無ければ include_path から `IO/Bit.php` を読みます。
 
@@ -68,6 +68,16 @@ flowchart TD
 - 次のチャンクの位置は、読んだバイト数ではなく `ChunkSize` から計算します。fmt に読まないフィールドが残っていても、次のチャンクの先頭から読み直せます。
 - RIFF ヘッダの大きさは使わず、データの終わりまで読みます。
 
+## build の流れ
+
+1. `_wavChunks` を順に書く。チャンクごとに:
+   - `fmt ` は、チャンクにあるキーの分だけフィールドを書く (`BitsPerSample` が無ければ 14 バイト、`cbSize` が無ければ 16 バイト、など)。入力のチャンクの方が長ければ、残り (ADPCM の係数など) を `_wavdata` の `_chunkOffset` の位置から写す。
+   - それ以外は `Data` を書く。
+   - `ChunkSize` は書いた中身の長さ。奇数なら詰め物の 1 バイトを足す。値は入力にあったもの (0 以外でも)、無ければ 0。
+2. `_RIFFLength` が `false` なら `WAVE` から、そうでなければ `RIFF` + 大きさ (4 + チャンクの合計) + `WAVE` を前に付ける。
+
+`_chunkOffset` の無いチャンク (自分で足したもの) は、`ChunkID` と `Data` だけで書けます。何も変えなければ元と同じバイト列になります (例外は「既知の制限」)。
+
 ## エラーの扱い
 
 | 状況 | 動き |
@@ -76,20 +86,21 @@ flowchart TD
 | チャンクの途中でデータが切れている | `WARNING: ...` を標準エラーに出し、読めたところまでのチャンク (`Data` は無し) を加えて終わる |
 | fmt が 14 バイトより短い | `Warning: too short fmt chunk ...` を標準エラーに出して読み進める |
 | PCM の fmt が 16 バイトより長い | `Warning: too long fmt chunk for audio format PCM` を標準エラーに出して読み進める |
+| `build()` で書き戻せないチャンク (途中で切れた、`Data` が無い、`ChunkID` が 4 バイトでない、fmt のフィールドが入力のチャンクより長い) | `Exception("build: chunk[i](ID) ...")` |
 
 警告は `fprintf(STDERR, ...)` で直接出すので、呼び出し側で止めることはできません。
 
 ## dump の形
 
-`dump()` は `RIFF container Length:` の行、`WAVE Chunks(count:N)` の行のあと、チャンクごとに `Chunk[i] ID:... Size:...` と、fmt なら値、それ以外なら `Data(size:...)` を出します (例は [[利用方|Usage]])。`hexdump` オプションは受け取りますが、出力は変わりません。
+`dump()` は `RIFF container Length:` の行、`WAVE Chunks(count:N)` の行のあと、チャンクごとに `Chunk[i] ID:... Size:...` と、fmt なら値、それ以外なら `Data(size:...)` を出します (例は [[利用方|Usage]])。`hexdump` オプションが真なら、`RIFF container Length:` の行の後に RIFF ヘッダ (12 バイト、`RIFF` が無いデータでは `WAVE` の 4 バイト) を、各チャンクの情報の後にそのチャンクのヘッダ・中身・詰め物を、`_wavdata` から IO_Bit の `hexdump()` で出します。
 
 # 既知の制限
 
-- 書き出しはできません。`build()` は中で未定義のプロパティを参照していて、警告が出るだけで何も出力しません。
 - fmt が 18 バイトより大きいと、ADPCM 以外はすべて WAVEFORMATEXTENSIBLE として読みます。MPEGLAYER3 などの拡張部分は正しく解釈されず、チャンクが 40 バイトより短いと次のチャンクの中身まで読んでしまいます (次のチャンクの位置は `ChunkSize` から求めるので、チャンクの並びは崩れません)。
 - ADPCM の係数 (`NumCoef` 個) は読みません。
 - `fact`, `LIST` などの中身は解釈せず、`Data` のまま持ちます。
 - RIFF ヘッダの大きさがファイルの大きさと合っているかは確かめません。
 - 先頭が `RIFF` でないデータでは、dump の `RIFF container Length:` の値が空になります。
+- `build()` の出力が元と同じバイト列にならない入力: RIFF ヘッダの大きさがファイルの大きさと合わないもの (計算し直す)、最後のチャンクの詰め物の 1 バイトが無いもの (0 を足す)、最後のチャンクの後に 8 バイト未満の余りがあるもの (書かない)。
 - 同じオブジェクトで `parse()` を 2 回呼ぶと、`_wavChunks` に追記されます。
 - RF64 と、大きさが 0xFFFFFFFF のまま書き出された WAV は読めません。

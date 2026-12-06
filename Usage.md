@@ -22,7 +22,26 @@ Chunk[3] ID:data Size:40
     Data(size:40)
 ```
 
-先頭が `WAVE` でないと、メッセージを標準エラーに出して終了コード 1 で終わります。`-h` は受け付けますが、出力は変わりません。
+先頭が `WAVE` でないと、メッセージを標準エラーに出して終了コード 1 で終わります。
+
+`-h` を付けると、RIFF ヘッダと各チャンク (チャンクヘッダ・中身・詰め物の 1 バイト) の元のバイト列を、それぞれの情報の後に 16 進ダンプで出します (`dump(['hexdump' => true])` と同じ)。
+
+```
+% php sample/wavdump.php -h -f tests/data/pcm16.wav
+RIFF container Length:128
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000  52 49 46 46 80 00 00 00  57 41 56 45              RIFF    WAVE
+WAVE Chunks(count:4)
+Chunk[0] ID:fmt  Size:16
+    FormatTag:1(PCM) Channels:2 SamplesPerSec:44100
+    AvgBytesPerSec:176400 BlockAlign:4 BitsPerSample:16
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000                                       66 6d 74 20              fmt 
+0x00000010  10 00 00 00 01 00 02 00  44 ac 00 00 10 b1 02 00          D       
+0x00000020  04 00 10 00                                           
+Chunk[1] ID:LIST Size:32
+(略)
+```
 
 ## 形式と長さを調べる
 
@@ -121,4 +140,45 @@ fmt  at 12 (+8), 16 bytes
 LIST at 36 (+8), 32 bytes
 JUNK at 76 (+8), 3 bytes
 data at 88 (+8), 40 bytes
+```
+
+## 書き換えて書き出す
+
+`_wavChunks` の値を書き換えて `build()` を呼ぶと、WAV のバイト列が返ります。`ChunkSize` と RIFF ヘッダの大きさは書いた中身から計算し直すので、自分で合わせる必要はありません。下は周波数を半分にし (サンプルはそのままなので、再生が半分の速さになる)、JUNK チャンクを取り除く例です。
+
+```php
+require_once 'IO/WAV.php';
+
+$wav = new IO_WAV();
+$wav->parse(file_get_contents('tests/data/pcm16.wav'));
+foreach ($wav->_wavChunks as $idx => $chunk) {
+    if ($chunk['ChunkID'] === 'fmt ') {
+        $wav->_wavChunks[$idx]['SamplesPerSec'] = 22050;
+        $wav->_wavChunks[$idx]['AvgBytesPerSec'] = 22050 * $chunk['BlockAlign'];
+    } else if ($chunk['ChunkID'] === 'JUNK') {
+        unset($wav->_wavChunks[$idx]);   // チャンクを取り除く
+    }
+}
+file_put_contents('output.wav', $wav->build());
+```
+
+```
+% php sample/wavdump.php -f output.wav
+RIFF container Length:116
+WAVE Chunks(count:3)
+Chunk[0] ID:fmt  Size:16
+    FormatTag:1(PCM) Channels:2 SamplesPerSec:22050
+    AvgBytesPerSec:88200 BlockAlign:4 BitsPerSample:16
+Chunk[1] ID:LIST Size:32
+    Data(size:32)
+Chunk[2] ID:data Size:40
+    Data(size:40)
+```
+
+チャンクを足すときは `ChunkID` と `Data` だけの配列を `_wavChunks` に加えます。何も変えずに書き出すと元と同じバイト列になります。`sample/wavrebuild.php` はそれをするサンプルです (`-f -` で標準入力から読む)。
+
+```
+% php sample/wavrebuild.php -f tests/data/pcm16.wav > out.wav
+% cmp tests/data/pcm16.wav out.wav && echo same
+same
 ```

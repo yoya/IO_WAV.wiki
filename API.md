@@ -9,11 +9,14 @@
 | メソッド | 内容 |
 |---|---|
 | `parse($wavdata)` | WAV のデータを読み、`_wavdata`, `_RIFFLength`, `_wavChunks` に入れる。先頭が WAVE でないと `Exception` |
-| `dump($opts = [])` | 構造を標準出力に表示する。`hexdump` を受け取るが出力は変わらない |
+| `dump($opts = [])` | 構造を標準出力に表示する。`$opts['hexdump']` が真なら、RIFF ヘッダと各チャンク (ヘッダ・中身・詰め物) の元のバイト列を 16 進ダンプで添える |
 | `getFormatName($formatTag)` | 形式タグの名前 (`PCM` など)。知らない値は `"Unknown WAVE_FORMAT"` |
 | `parseChunk($bit, &$chunk)` | `parse()` の中で 1 チャンクを読む (IO_Bit の読み込み位置がチャンクの先頭にあること) |
-| `dumpChunk($chunk, $opts = [])` | `dump()` の中で 1 チャンクを表示する (`$opts['hexdump']` を必ず渡す) |
-| `build($opts = [])` | 実装されていない。呼ぶと警告が出て、何も出力しない |
+| `dumpChunk($chunk, $opts = [])` | `dump()` の中で 1 チャンクの情報を表示する |
+| `hexdumpChunk($bit, $chunk)` | `dump()` の中で 1 チャンクの元のバイト列を 16 進ダンプする (途中で切れたチャンクは入力の終わりまで) |
+| `build($opts = [])` | `_wavChunks` から WAV を組み立てて文字列で返す。`ChunkSize` と RIFF ヘッダの大きさは計算し直す。fmt で parse が読まない残り (ADPCM の係数など) と詰め物の 1 バイトは元の入力から写す。書き戻せないもの (途中で切れたチャンク、`Data` の無いチャンク、4 バイトでない `ChunkID`、入力のチャンクより長くなる fmt のフィールド) は `Exception` |
+| `buildChunk($idx, $chunk)` | `build()` の中で 1 チャンク (ヘッダ・中身・詰め物) を作る |
+| `buildFmt($chunk)` | `build()` の中で fmt のフィールドを、チャンクにあるキーの分だけ書く |
 
 ## 定数
 
@@ -36,7 +39,7 @@
 
 | 名前 | 内容 |
 |---|---|
-| `_wavdata` | `parse()` に渡したバイト列 |
+| `_wavdata` | `parse()` に渡したバイト列 (`dump()` の 16 進ダンプと `build()` が使う) |
 | `_RIFFLength` | RIFF ヘッダの大きさ。`RIFF` が無いデータでは `false`、`parse()` 前は `null` |
 | `_wavChunks` | チャンクの配列。キーは [[設計|Design]] の「データの持ち方」 |
 
@@ -44,4 +47,5 @@
 
 | スクリプト | 内容 |
 |---|---|
-| `sample/wavdump.php -f <file>` | `parse()` して `dump()` する。`-h` は受け付けるが出力は変わらない。先頭が WAVE でないと終了コード 1 |
+| `sample/wavdump.php [-h] -f <file>` | `parse()` して `dump()` する。`-h` で 16 進ダンプを添える。先頭が WAVE でないと終了コード 1 |
+| `sample/wavrebuild.php -f <file>` | `parse()` して `build()` した結果を標準出力に出す。`-f -` で標準入力から読む。例外のときはメッセージを標準エラーに出して終了コード 1 |

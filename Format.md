@@ -239,11 +239,11 @@ WAV を読むプログラムでは、次の点に気を付けます。
 | `sox --i file.wav` | 同じく、形式の概要を出す |
 | `xxd file.wav \| head` | 先頭のチャンクをバイト列で見る |
 | `ffmpeg -i in.wav -c:a pcm_s16le out.wav` | 16 ビット PCM の素直な WAV に作り直す |
-| `php sample/wavdump.php -f file.wav` | IO_WAV でチャンクの並びと fmt を出す |
+| `php sample/wavdump.php -f file.wav` | IO_WAV でチャンクの並びと fmt を出す (`-h` でバイト列も) |
 
 ## IO_WAV でどこまで読めるか
 
-チャンクの並び、fmt の 3 つの長さ、奇数の大きさの詰め物を読みます。書き出し (`build()`) はできません。
+チャンクの並び、fmt の 3 つの長さ、奇数の大きさの詰め物を読み、書き換えた内容を `build()` で WAV に書き出せます (大きさは計算し直し、詰め物は元の値を保つ)。
 fmt が 18 バイトより長いと、ADPCM 以外はすべて WAVEFORMATEXTENSIBLE として読みます。そのほかの制限は README の [既知の制限](https://github.com/yoya/IO_WAV#既知の制限) にあります。
 
 ## 仕様

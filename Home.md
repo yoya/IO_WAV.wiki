@@ -1,7 +1,7 @@
 # 紹介
 
 IO_WAV は、RIFF/WAVE (.wav) のチャンク構造を読んでダンプする PHP ライブラリです。
-チャンクの並びと fmt チャンクの中身を配列に読み込み (`parse()`)、表示します (`dump()`)。音のデータ (data チャンク) はバイト列のまま持ち、デコードはしません。書き出し (`build()`) は実装されていません。初期の試作です。
+チャンクの並びと fmt チャンクの中身を配列に読み込み (`parse()`)、表示し (`dump()`)、書き換えた内容を WAV に書き出します (`build()`)。音のデータ (data チャンク) はバイト列のまま持ち、デコードはしません。
 バイト単位の読み込みに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
 
 ライセンスは MIT です。
@@ -29,12 +29,12 @@ include_path に置く場合は、IO_Bit と一緒に `IO/` を置きます。
 - チャンクの並びを読む。どのチャンクも ID・大きさ・ファイル中の位置を持ち、大きさが奇数のチャンクの後ろの詰め物は読み飛ばす
 - fmt チャンクを値に直す。長さ 14 (WAVEFORMAT)、16 (PCMWAVEFORMAT)、18 (WAVEFORMATEX)、40 (WAVEFORMATEXTENSIBLE) と ADPCM の拡張部分 (`SamplesPerBlock`, `NumCoef`)
 - 形式タグの名前を引く (`getFormatName()`。PCM, ADPCM, IEEE_FLOAT, ALAW, MULAW, MPEGLAYER3, EXTENSIBLE など)
-- 構造のダンプ (`sample/wavdump.php`)
+- 構造のダンプ (`sample/wavdump.php`)。`-h` で RIFF ヘッダと各チャンクの元のバイト列を 16 進ダンプで添える
+- 書き出し (`build()`)。fmt の値や `Data` を書き換えたり、チャンクを足し引きしたりして WAV に戻す。大きさは計算し直し、何も変えなければ元と同じバイト列になる (`sample/wavrebuild.php`)
 - 先頭が `RIFF` でなく、いきなり `WAVE` で始まるデータも読む
 
 ## できないこと
 
-- 書き出し (`build()` は呼べるが、警告が出るだけで何も出力しない)
 - 音のデコード、`LIST` や `fact` の中身の解釈 (`Data` にバイト列のまま入るので、自分で読むことはできる。[[利用方|Usage]] に例)
 - RF64、大きさが 0xFFFFFFFF のまま書かれたストリーム向けの WAV
 
@@ -45,7 +45,7 @@ include_path に置く場合は、IO_Bit と一緒に `IO/` を置きます。
 | ページ | 内容 |
 |---|---|
 | [設計](https://github.com/yoya/IO_WAV/wiki/Design) | クラスの構成、`_wavChunks` の形、parse の流れ、fmt の長さによる読み分け、エラーの扱い、既知の制限 |
-| [利用方](https://github.com/yoya/IO_WAV/wiki/Usage) | 形式と長さを調べる・サンプルを取り出す・LIST INFO を読むコード例 |
+| [利用方](https://github.com/yoya/IO_WAV/wiki/Usage) | 形式と長さを調べる・サンプルを取り出す・LIST INFO を読む・書き換えて書き出すコード例、`-h` の出力 |
 | [機能](https://github.com/yoya/IO_WAV/wiki/API) | 公開メソッド・定数・プロパティの一覧 |
 | [WAV 形式](https://github.com/yoya/IO_WAV/wiki/Format) | WAV の構造の解説 (入門から実務まで、図付き) |
 
