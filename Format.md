@@ -268,6 +268,14 @@ WAV を読むプログラムでは、次の点に気を付けます。
 チャンクの並び、fmt の 3 つの長さ、奇数の大きさの詰め物を読み、書き換えた内容を `build()` で WAV に書き出せます (大きさは計算し直し、詰め物は元の値を保つ)。
 fmt が 18 バイトより長いと、ADPCM 以外はすべて WAVEFORMATEXTENSIBLE として読みます。そのほかの制限は README の [既知の制限](https://github.com/yoya/IO_WAV#既知の制限) にあります。
 
+## 5 サンプルの直後に 6 バイト目がある理由
+
+`pcm8_odd.wav` の data は `80 90 A0 70 60`。8 bit モノラル PCM なので 5 バイトで 5 サンプル、先頭の `80` が無音レベルになる。チャンク長は 5 だが、次の `cue ` の FourCC は 6 バイト先にある。6 バイト目は RIFF の偶数境界合わせで、再生時間には加算しない。
+
+直後の `cue ` のデータは 4 バイトのゼロで、キューポイント数は 0。ファイル末尾までを PCM とみなす読み方では、パディングの 00 が大きな負振幅に相当する余計なサンプルになり、続く FourCC まで音に混ざる。
+
+[テストデータ生成コード](https://github.com/yoya/IO_WAV/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_WAV/blob/master/tests/run.php)
+
 ## 仕様
 
 - [Multimedia Programming Interface and Data Specifications 1.0](https://mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/Docs/riffmci.pdf) (IBM・Microsoft, 1991。RIFF と WAVE の元の仕様)
