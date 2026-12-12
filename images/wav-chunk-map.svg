@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" viewBox="0 0 800 420" width="800" height="420" font-family="sans-serif" font-size="12">
+  <rect width="800" height="420" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">WAVE に現れるチャンク ID (定義した文書ごと)</text>
+  <text x="20" y="46" fill="#666" font-size="11">IO_WAV が中身を解釈するのは fmt だけ。ほかは Data (バイト列) のまま。先頭が RIFF 以外 (RIFX/RF64/BW64) は読めない</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="60" width="370" height="130" fill="#e8f0ff"/>
+    <rect x="410" y="60" width="370" height="130" fill="#fff6cc"/>
+    <rect x="20" y="205" width="370" height="120" fill="#e6f5e6"/>
+    <rect x="410" y="205" width="370" height="120" fill="#ffe8e8"/>
+    <rect x="20" y="340" width="760" height="62" fill="#f0f0f0"/>
+  </g>
+  <g fill="#222">
+    <text x="32" y="80" font-weight="bold">RIFF 1.0 (IBM・Microsoft, 1991)</text>
+    <text x="32" y="102">先頭: <tspan font-family="monospace">RIFF  RIFX</tspan></text>
+    <text x="32" y="122">必須: <tspan font-family="monospace" font-weight="bold">fmt   data</tspan>  (fmt が data より前)</text>
+    <text x="32" y="142">任意: <tspan font-family="monospace">fact  cue   plst  JUNK  CSET</tspan></text>
+    <text x="32" y="162">LIST: <tspan font-family="monospace">INFO  adtl (labl note ltxt file)</tspan></text>
+    <text x="32" y="182">LIST: <tspan font-family="monospace">wavl (data slnt)</tspan></text>
+    <text x="422" y="80" font-weight="bold">Revision 3.0 (Microsoft, 1994) と mmreg.h</text>
+    <text x="422" y="102"><tspan font-family="monospace">PAD </tspan> 埋め草 (境界合わせを保つ)</text>
+    <text x="422" y="122"><tspan font-family="monospace">DISP</tspan> 表示用データ</text>
+    <text x="422" y="142"><tspan font-family="monospace">inst</tspan> 音高・鍵盤範囲 (IBM)</text>
+    <text x="422" y="162"><tspan font-family="monospace">smpl</tspan> サンプラー・ループ</text>
+    <text x="422" y="182">INFO の追加: <tspan font-family="monospace">ISMP IDIT ITRK ITOC</tspan></text>
+    <text x="32" y="225" font-weight="bold">EBU Tech 3285 (BWF) と Supplement</text>
+    <text x="32" y="247"><tspan font-family="monospace">bext</tspan> 説明・日時・タイムリファレンス</text>
+    <text x="32" y="267"><tspan font-family="monospace">mext</tspan> MPEG (1)  <tspan font-family="monospace">qlty</tspan> 品質 (2)</text>
+    <text x="32" y="287"><tspan font-family="monospace">levl</tspan> ピーク (3)  <tspan font-family="monospace">link</tspan> ファイル連結 (4)</text>
+    <text x="32" y="307"><tspan font-family="monospace">axml</tspan> XML (5)  <tspan font-family="monospace">dbmd</tspan> Dolby (6)</text>
+    <text x="422" y="225" font-weight="bold">64 ビット: EBU Tech 3306 / ITU-R BS.2088</text>
+    <text x="422" y="247">先頭: <tspan font-family="monospace">RF64  BW64</tspan> (大きさ欄は 0xFFFFFFFF)</text>
+    <text x="422" y="267"><tspan font-family="monospace">ds64</tspan> 64 ビットの大きさ (最初のチャンク)</text>
+    <text x="422" y="287"><tspan font-family="monospace">r64m</tspan> 64 ビット位置のマーカー</text>
+    <text x="422" y="307"><tspan font-family="monospace">chna  bxml  sxml</tspan> ADM・XML (BS.2088)</text>
+    <text x="32" y="362" font-weight="bold">そのほか</text>
+    <text x="32" y="384"><tspan font-family="monospace">cart</tspan> (AES46)   <tspan font-family="monospace">iXML</tspan> (収録現場の XML)   <tspan font-family="monospace">ID3 / id3</tspan> (公式の定義なし、ffmpeg は両方読む)</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" viewBox="0 0 800 300" width="800" height="300" font-family="sans-serif" font-size="12">
+  <rect width="800" height="300" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">録音中に 4 GiB を超えたときの書き換え (EBU Tech 3306)</text>
+  <text x="20" y="46" fill="#666" font-size="11">JUNK は ds64 と同じ大きさ (中身 28 バイト以上) で確保しておく。書き換えるのはヘッダの欄だけで、音声データは動かさない</text>
+  <text x="20" y="78" font-weight="bold" fill="#222">書き始め (ふつうの RIFF)</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="88" width="150" height="40" fill="#e8e8e8"/>
+    <rect x="170" y="88" width="70" height="40" fill="#e8e8e8"/>
+    <rect x="240" y="88" width="170" height="40" fill="#eeeeee"/>
+    <rect x="410" y="88" width="110" height="40" fill="#cfe3ff"/>
+    <rect x="520" y="88" width="260" height="40" fill="#fff6cc"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="95" y="113" font-family="monospace">RIFF  大きさ</text>
+    <text x="205" y="113" font-family="monospace">WAVE</text>
+    <text x="325" y="113" font-family="monospace">JUNK (28 バイト)</text>
+    <text x="465" y="113" font-family="monospace">fmt</text>
+    <text x="650" y="113" font-family="monospace">data  大きさ  サンプル…</text>
+  </g>
+  <g stroke="#c33" stroke-width="1.5" fill="none">
+    <path d="M95 132 L95 168"/><path d="M325 132 L325 168"/><path d="M650 132 L650 168"/>
+  </g>
+  <g fill="#c33" font-size="11">
+    <text x="100" y="154">2. 大きさ → FFFFFFFF  3. RIFF → RF64</text>
+    <text x="330" y="154">1. JUNK → ds64 (値を書く)</text>
+    <text x="645" y="154" text-anchor="end">2. 大きさ → FFFFFFFF</text>
+  </g>
+  <text x="20" y="194" font-weight="bold" fill="#222">4 GiB を超えた後 (RF64)</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="204" width="150" height="40" fill="#ffe2e2"/>
+    <rect x="170" y="204" width="70" height="40" fill="#e8e8e8"/>
+    <rect x="240" y="204" width="170" height="40" fill="#ffe2e2"/>
+    <rect x="410" y="204" width="110" height="40" fill="#cfe3ff"/>
+    <rect x="520" y="204" width="260" height="40" fill="#fff6cc"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="95" y="229" font-family="monospace">RF64  FFFFFFFF</text>
+    <text x="205" y="229" font-family="monospace">WAVE</text>
+    <text x="325" y="229" font-family="monospace">ds64</text>
+    <text x="465" y="229" font-family="monospace">fmt</text>
+    <text x="650" y="229" font-family="monospace">data  FFFFFFFF  サンプル…</text>
+  </g>
+  <g fill="#333" font-size="12">
+    <text x="20" y="270">ds64 の中身: riffSize (8) / dataSize (8) / sampleCount (8) / tableLength (4) / 表 (12 × 個数)</text>
+    <text x="20" y="290">BW64 (ITU-R BS.2088) は先頭が BW64 で、sampleCount の位置が dummy (0) になる</text>
+  </g>
+</svg>

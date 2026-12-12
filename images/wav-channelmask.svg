@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" viewBox="0 0 800 330" width="800" height="330" font-family="sans-serif" font-size="12">
+  <rect width="800" height="330" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">dwChannelMask (32 ビット、リトルエンディアン) のビット配置</text>
+  <text x="20" y="46" fill="#666" font-size="11">左がビット 0。data の中のチャンネルは、立っているビットの低い順 (この図の左から) に並ぶ</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="76" width="42" height="40" fill="#cfe3ff"/>
+    <rect x="62" y="76" width="42" height="40" fill="#cfe3ff"/>
+    <rect x="104" y="76" width="42" height="40" fill="#cfe3ff"/>
+    <rect x="146" y="76" width="42" height="40" fill="#cfe3ff"/>
+    <rect x="188" y="76" width="42" height="40" fill="#cfe3ff"/>
+    <rect x="230" y="76" width="42" height="40" fill="#cfe3ff"/>
+    <rect x="272" y="76" width="42" height="40" fill="#e6f5e6"/>
+    <rect x="314" y="76" width="42" height="40" fill="#e6f5e6"/>
+    <rect x="356" y="76" width="42" height="40" fill="#e6f5e6"/>
+    <rect x="398" y="76" width="42" height="40" fill="#e6f5e6"/>
+    <rect x="440" y="76" width="42" height="40" fill="#e6f5e6"/>
+    <rect x="482" y="76" width="42" height="40" fill="#fff6cc"/>
+    <rect x="524" y="76" width="42" height="40" fill="#fff6cc"/>
+    <rect x="566" y="76" width="42" height="40" fill="#fff6cc"/>
+    <rect x="608" y="76" width="42" height="40" fill="#fff6cc"/>
+    <rect x="650" y="76" width="42" height="40" fill="#fff6cc"/>
+    <rect x="692" y="76" width="42" height="40" fill="#fff6cc"/>
+    <rect x="734" y="76" width="42" height="40" fill="#fff6cc"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="41.0" y="70" fill="#666" font-size="11">0</text>
+    <text x="41.0" y="101" font-family="monospace">FL</text>
+    <text x="41.0" y="132" fill="#666" font-size="9" font-family="monospace">0x1</text>
+    <text x="83.0" y="70" fill="#666" font-size="11">1</text>
+    <text x="83.0" y="101" font-family="monospace">FR</text>
+    <text x="83.0" y="132" fill="#666" font-size="9" font-family="monospace">0x2</text>
+    <text x="125.0" y="70" fill="#666" font-size="11">2</text>
+    <text x="125.0" y="101" font-family="monospace">FC</text>
+    <text x="125.0" y="132" fill="#666" font-size="9" font-family="monospace">0x4</text>
+    <text x="167.0" y="70" fill="#666" font-size="11">3</text>
+    <text x="167.0" y="101" font-family="monospace">LF</text>
+    <text x="167.0" y="132" fill="#666" font-size="9" font-family="monospace">0x8</text>
+    <text x="209.0" y="70" fill="#666" font-size="11">4</text>
+    <text x="209.0" y="101" font-family="monospace">BL</text>
+    <text x="209.0" y="132" fill="#666" font-size="9" font-family="monospace">0x10</text>
+    <text x="251.0" y="70" fill="#666" font-size="11">5</text>
+    <text x="251.0" y="101" font-family="monospace">BR</text>
+    <text x="251.0" y="132" fill="#666" font-size="9" font-family="monospace">0x20</text>
+    <text x="293.0" y="70" fill="#666" font-size="11">6</text>
+    <text x="293.0" y="101" font-family="monospace">FLC</text>
+    <text x="293.0" y="132" fill="#666" font-size="9" font-family="monospace">0x40</text>
+    <text x="335.0" y="70" fill="#666" font-size="11">7</text>
+    <text x="335.0" y="101" font-family="monospace">FRC</text>
+    <text x="335.0" y="132" fill="#666" font-size="9" font-family="monospace">0x80</text>
+    <text x="377.0" y="70" fill="#666" font-size="11">8</text>
+    <text x="377.0" y="101" font-family="monospace">BC</text>
+    <text x="377.0" y="132" fill="#666" font-size="9" font-family="monospace">0x100</text>
+    <text x="419.0" y="70" fill="#666" font-size="11">9</text>
+    <text x="419.0" y="101" font-family="monospace">SL</text>
+    <text x="419.0" y="132" fill="#666" font-size="9" font-family="monospace">0x200</text>
+    <text x="461.0" y="70" fill="#666" font-size="11">10</text>
+    <text x="461.0" y="101" font-family="monospace">SR</text>
+    <text x="461.0" y="132" fill="#666" font-size="9" font-family="monospace">0x400</text>
+    <text x="503.0" y="70" fill="#666" font-size="11">11</text>
+    <text x="503.0" y="101" font-family="monospace">TC</text>
+    <text x="503.0" y="132" fill="#666" font-size="9" font-family="monospace">0x800</text>
+    <text x="545.0" y="70" fill="#666" font-size="11">12</text>
+    <text x="545.0" y="101" font-family="monospace">TFL</text>
+    <text x="545.0" y="132" fill="#666" font-size="9" font-family="monospace">0x1000</text>
+    <text x="587.0" y="70" fill="#666" font-size="11">13</text>
+    <text x="587.0" y="101" font-family="monospace">TFC</text>
+    <text x="587.0" y="132" fill="#666" font-size="9" font-family="monospace">0x2000</text>
+    <text x="629.0" y="70" fill="#666" font-size="11">14</text>
+    <text x="629.0" y="101" font-family="monospace">TFR</text>
+    <text x="629.0" y="132" fill="#666" font-size="9" font-family="monospace">0x4000</text>
+    <text x="671.0" y="70" fill="#666" font-size="11">15</text>
+    <text x="671.0" y="101" font-family="monospace">TBL</text>
+    <text x="671.0" y="132" fill="#666" font-size="9" font-family="monospace">0x8000</text>
+    <text x="713.0" y="70" fill="#666" font-size="11">16</text>
+    <text x="713.0" y="101" font-family="monospace">TBC</text>
+    <text x="713.0" y="132" fill="#666" font-size="9" font-family="monospace">0x10000</text>
+    <text x="755.0" y="70" fill="#666" font-size="11">17</text>
+    <text x="755.0" y="101" font-family="monospace">TBR</text>
+    <text x="755.0" y="132" fill="#666" font-size="9" font-family="monospace">0x20000</text>
+  </g>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="160" width="560" height="34" fill="#eeeeee"/>
+    <rect x="580" y="160" width="200" height="34" fill="#ffe2e2"/>
+  </g>
+  <g fill="#222">
+    <text x="30" y="182">ビット 18〜30: 予約 (位置の定義なし。この 18 個より後の並びは決まっていない)</text>
+    <text x="590" y="182">ビット 31: SPEAKER_RESERVED</text>
+    <text x="20" y="222">青: 5.1ch の 6 つ (0x3F)  緑: そのほかの水平面  黄: 上方 (TOP_)</text>
+    <text x="20" y="250">最上位ビットが立った値 (0xFFFFFFFF など) は位置ではなく「どの配置にも対応する」という装置の能力の表明</text>
+    <text x="20" y="274">マスク 0: 位置を割り当てず、チャンネル 1 を出力 1、2 を出力 2 … と順に送る</text>
+    <text x="20" y="298" font-family="monospace">extensible.wav: 03 00 00 00 = 0x3  → FL, FR</text>
+    <text x="20" y="318" font-family="monospace">ext.wav:        3f 00 00 00 = 0x3f → FL, FR, FC, LF, BL, BR (5.1ch)</text>
+  </g>
+</svg>
