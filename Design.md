@@ -37,12 +37,12 @@ fmt チャンクは、大きさによって読むフィールドが増えます�
 | 大きさ | 読むフィールド | 構造体 |
 |---|---|---|
 | 14 以上 | `FormatTag`, `Channels`, `SamplesPerSec`, `AvgBytesPerSec`, `BlockAlign` | WAVEFORMAT |
-| 15 以上 | + `BitsPerSample` | PCMWAVEFORMAT |
-| 17 以上 | + `cbSize` | WAVEFORMATEX |
-| 19 以上, `FormatTag` が ADPCM (2) | + `SamplesPerBlock`, `NumCoef` | ADPCMWAVEFORMAT (係数の表は読まない) |
-| 19 以上, それ以外 | + `ValidBitsPerSample`, `ChannelMask`, `SubFormat` (16 バイトの GUID) | WAVEFORMATEXTENSIBLE |
+| 16 以上 | + `BitsPerSample` | PCMWAVEFORMAT |
+| 18 以上 | + `cbSize` | WAVEFORMATEX |
+| 拡張部が 4 バイト以上, `FormatTag` が ADPCM (2) | + `SamplesPerBlock`, `NumCoef` | ADPCMWAVEFORMAT (係数の表は読まない) |
+| 拡張部が 22 バイト以上, `FormatTag` が EXTENSIBLE (0xFFFE) | + `ValidBitsPerSample`, `ChannelMask`, `SubFormat` (16 バイトの GUID) | WAVEFORMATEXTENSIBLE |
 
-大きさの区切りは、コードが「14 以下なら終わり」「16 以下なら終わり」「18 以下なら終わり」と判定しているためです。実際のファイルの大きさは 14, 16, 18, 40 (と ADPCM の 50 など) です。図は [[WAV 形式|Format]] の「fmt チャンクの 3 つの長さ」にあります。
+拡張部の大きさは、チャンクの残り (大きさ - 18) と `cbSize` の小さい方です。どちらかに収まらなければ、拡張部のフィールドは読みません。ADPCM と EXTENSIBLE 以外 (MPEGLAYER3 など) の拡張部も読みません。読まなかった拡張部は、`build()` が元の入力から写します。実際のファイルの大きさは 14, 16, 18, 40 (と ADPCM の 50 など) です。図は [[WAV 形式|Format]] の「fmt チャンクの 3 つの長さ」にあります。
 
 ## parse の流れ
 
@@ -84,7 +84,7 @@ flowchart TD
 |---|---|
 | 先頭が `WAVE` (か `RIFF` + 大きさ + `WAVE`) でない | `Exception("must be start with WAVE")`。RF64 もこれになる |
 | チャンクの途中でデータが切れている | `WARNING: ...` を標準エラーに出し、読めたところまでのチャンク (`Data` は無し) を加えて終わる |
-| fmt が 14 バイトより短い | `Warning: too short fmt chunk ...` を標準エラーに出して読み進める |
+| fmt が 14 バイトより短い | `WARNING: too short fmt chunk ...` を標準エラーに出し、fmt の値を持たないチャンク (`ChunkID`, `ChunkSize` だけ) を加えて読み進める。このチャンクは `build()` で `Exception("build: incomplete fmt header")` になる |
 | PCM の fmt が 16 バイトより長い | `Warning: too long fmt chunk for audio format PCM` を標準エラーに出して読み進める |
 | `build()` で書き戻せないチャンク (途中で切れた、`Data` が無い、`ChunkID` が 4 バイトでない、fmt のフィールドが入力のチャンクより長い) | `Exception("build: chunk[i](ID) ...")` |
 
@@ -96,11 +96,10 @@ flowchart TD
 
 # 既知の制限
 
-- fmt が 18 バイトより大きいと、ADPCM 以外はすべて WAVEFORMATEXTENSIBLE として読みます。MPEGLAYER3 などの拡張部分は正しく解釈されず、チャンクが 40 バイトより短いと次のチャンクの中身まで読んでしまいます (次のチャンクの位置は `ChunkSize` から求めるので、チャンクの並びは崩れません)。
+- MPEGLAYER3 など、ADPCM・EXTENSIBLE 以外の拡張部は解釈せず、元のバイト列を保ちます。
 - ADPCM の係数 (`NumCoef` 個) は読みません。
 - `fact`, `LIST` などの中身は解釈せず、`Data` のまま持ちます。
 - RIFF ヘッダの大きさがファイルの大きさと合っているかは確かめません。
 - 先頭が `RIFF` でないデータでは、dump の `RIFF container Length:` の値が空になります。
 - `build()` の出力が元と同じバイト列にならない入力: RIFF ヘッダの大きさがファイルの大きさと合わないもの (計算し直す)、最後のチャンクの詰め物の 1 バイトが無いもの (0 を足す)、最後のチャンクの後に 8 バイト未満の余りがあるもの (書かない)。
-- 同じオブジェクトで `parse()` を 2 回呼ぶと、`_wavChunks` に追記されます。
 - RF64 と、大きさが 0xFFFFFFFF のまま書き出された WAV は読めません。
